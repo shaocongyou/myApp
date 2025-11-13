@@ -151,3 +151,7 @@ Desktop.ini
 ######################
 coverage/
 .nyc_output/
+
+# Docker backup files
+docker-backup/
+*.tar
