@@ -21,6 +21,7 @@ services:
     ports:
       - 127.0.0.1:9080:9080
       - 127.0.0.1:9443:9443
+    restart: unless-stopped
     healthcheck:
       test: 'bash /opt/keycloak/health-check.sh'
       interval: 5s
