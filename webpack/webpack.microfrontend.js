@@ -14,7 +14,7 @@ const shareDependencies = ({ skipList = [] } = {}) =>
       .map(([dependency, version]) => [dependency, { ...sharedDefaults, version, requiredVersion: version }]),
   );
 
-module.exports = () => {
+module.exports = ({ serve: _serve } = {}) => {
   return {
     optimization: {
       moduleIds: 'named',
@@ -27,6 +27,9 @@ module.exports = () => {
         shareScope: 'default',
         dts: false,
         manifest: false,
+        remotes: {
+          fitness: 'fitness@/services/fitness/remoteEntry.js',
+        },
         shared: {
           ...shareDependencies(),
           ...shareMappings(
